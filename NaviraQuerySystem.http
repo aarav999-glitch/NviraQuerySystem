@@ -1,0 +1,6 @@
+@NaviraQuerySystem_HostAddress = http://localhost:5183
+
+GET {{NaviraQuerySystem_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
