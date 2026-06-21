@@ -1,112 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NaviraAI Command Center</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>NaviraAI — Trading Intelligence</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 </head>
 <body>
 
-<header>
-    <div>
-        <h1>NAVIRA AI</h1>
-        <p>AI Trading Assistant</p>
+<header class="topbar">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <rect x="3" y="3" width="7" height="7" stroke="#06b6d4" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="14" y="3" width="7" height="7" stroke="#06b6d4" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="14" y="14" width="7" height="7" stroke="#06b6d4" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="3" y="14" width="7" height="7" stroke="#06b6d4" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
     </div>
+    <span class="logo-text">Navira<span class="logo-ai">AI</span></span>
+    <span class="logo-sub">TRADING INTEL</span>
+  </div>
 
-    <div class="status">
-        <span>🟢 AI</span>
-        <span>🟢 SQL</span>
-        <span>🟢 OLLAMA</span>
+  <div class="ticker">
+    <span class="tick">NIFTY50 <b>24,198</b> <span class="up">▲0.42%</span></span>
+    <span class="tsep">|</span>
+    <span class="tick">SENSEX <b>79,432</b> <span class="dn">▼0.18%</span></span>
+    <span class="tsep">|</span>
+    <span class="tick">USD/INR <b>83.52</b> <span class="up">▲0.06%</span></span>
+    <span class="tsep">|</span>
+    <span class="tick">GOLD <b>2,341</b> <span class="up">▲0.31%</span></span>
+  </div>
+
+  <div class="topbar-r">
+    <div class="spill"><span class="dot"></span>AI Connected</div>
+    <div class="spill"><span class="dot"></span>SQL Connected</div>
+    <div class="spill"><span class="dot"></span>Ollama Running</div>
+    <div class="clk">
+      <span class="clk-t" id="clk">--:--:--</span>
+      <span class="clk-d" id="clkd">---</span>
     </div>
+  </div>
 </header>
 
 <div class="metrics">
+  <div class="mc"><div class="ml">Queries Today</div><div class="mv" id="mq">0</div><div class="ms">session total</div></div>
+  <div class="mc"><div class="ml">Last Intent</div><div class="mv tc" id="mi">—</div><div class="ms">detected by NLP</div></div>
+  <div class="mc"><div class="ml">Active Client</div><div class="mv tg" id="mc2">—</div><div class="ms">extracted entity</div></div>
+  <div class="mc"><div class="ml">System Health</div><div class="mv tg" id="mh">NOMINAL</div><div class="ms"><span class="hd"></span>all services online</div></div>
+</div>
 
-    <div class="metric">
-        <h2 id="queryCount">0</h2>
-        <p>Queries Today</p>
-    </div>
+<div class="workspace">
 
-    <div class="metric">
-        <h2>98%</h2>
-        <p>AI Accuracy</p>
+  <aside class="sidebar sidebar-l">
+    <div class="ph">
+      <span class="pt">Recent Queries</span>
+      <button class="ibt" id="clrhist" title="Clear history">✕</button>
     </div>
+    <div class="qlist" id="qlist">
+      <div class="est">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <span>No queries yet</span>
+      </div>
+    </div>
+  </aside>
 
-    <div class="metric">
-        <h2>0.8s</h2>
-        <p>Response Time</p>
+  <section class="chat-panel">
+    <div class="chat-hdr">
+      <div>
+        <span class="cbadge">AI TERMINAL</span>
+        <span class="csub">Ask anything about your trading data</span>
+      </div>
+      <button class="ibt" id="clrchat" title="Clear chat">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </button>
     </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="cinput">
+      <div class="inpw">
+        <div class="ipfx">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <input class="inp" id="inp" type="text" placeholder="Ask NaviraAI — e.g. show pnl for CC456" autocomplete="off" spellcheck="false"/>
+        <button class="sbtn" id="sbtn" onclick="sendQ()">Ask ↗</button>
+      </div>
+      <div class="hint">Press <kbd>Enter</kbd> to send &nbsp;·&nbsp; <kbd>↑</kbd> recall last query</div>
+    </div>
+  </section>
 
-    <div class="metric">
-        <h2 id="clientCode">-</h2>
-        <p>Active Client</p>
+  <aside class="sidebar sidebar-r">
+    <div class="ph">
+      <span class="pt">Activity Feed</span>
+      <span class="live-b">LIVE</span>
     </div>
+    <div class="afeed" id="afeed">
+      <div class="est">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span>Awaiting activity</span>
+      </div>
+    </div>
+  </aside>
 
 </div>
 
-<div class="main">
-
-    <div class="sidebar">
-
-        <h3>Recent Queries</h3>
-
-        <ul id="history">
-        </ul>
-
-    </div>
-
-    <div class="chat-area">
-
-        <div id="chatBox" class="chat-box"></div>
-
-        <div class="quick-buttons">
-
-            <button onclick="fillQuestion('show pnl for CC456')">
-                PnL
-            </button>
-
-            <button onclick="fillQuestion('show holdings for CC456')">
-                Holdings
-            </button>
-
-            <button onclick="fillQuestion('how many trades did CC456 do')">
-                Trade Count
-            </button>
-
-            <button onclick="fillQuestion('show margin for CC456')">
-                Margin
-            </button>
-
-            <button onclick="fillQuestion('show ledger for CC456')">
-                Ledger
-            </button>
-
-        </div>
-
-        <div class="input-area">
-
-            <input
-                id="question"
-                placeholder="Ask NaviraAI..."
-            >
-
-            <button onclick="askQuestion()">
-                Ask
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-
-<footer>
-    NaviraAI v1.0 |
-    Powered by Ollama + .NET + SQL Server
+<footer class="footer">
+  <span>NaviraAI v1.0</span>
+  <span class="fsep">·</span>
+  <span>Endpoint: <code>GET /api/query/ask?question=</code></span>
+  <span class="fsep">·</span>
+  <span>Session: <b id="sid">—</b></span>
 </footer>
 
 <script src="app.js"></script>
-
 </body>
 </html>
