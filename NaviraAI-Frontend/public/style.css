@@ -1,57 +1,154 @@
-body{
+*{
     margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,sans-serif;
+}
+
+body{
     background:#050816;
     color:white;
-    font-family:Arial, Helvetica, sans-serif;
 }
 
-.container{
-    width:80%;
-    max-width:1000px;
-    margin:auto;
-    margin-top:50px;
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    border-bottom:1px solid #00e5ff44;
 }
 
-h1{
-    text-align:center;
+header h1{
     color:#00e5ff;
 }
 
-.chatBox{
-    height:500px;
-    border:1px solid #00e5ff;
-    border-radius:12px;
+.status{
+    display:flex;
+    gap:20px;
+    color:#00ff88;
+}
+
+.metrics{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    padding:20px 40px;
+}
+
+.metric{
+    background:#0f172a;
+    border:1px solid #00e5ff55;
+    border-radius:15px;
     padding:20px;
+    text-align:center;
+
+    box-shadow:
+    0 0 10px #00e5ff22;
+}
+
+.metric h2{
+    color:#00e5ff;
+}
+
+.main{
+    display:flex;
+    gap:20px;
+    padding:0 40px 20px;
+}
+
+.sidebar{
+    width:280px;
+    background:#0f172a;
+    border-radius:15px;
+    padding:20px;
+    border:1px solid #00e5ff44;
+}
+
+.sidebar h3{
+    color:#00e5ff;
+    margin-bottom:15px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+    margin-bottom:10px;
+    padding:10px;
+    background:#111827;
+    border-radius:10px;
+}
+
+.chat-area{
+    flex:1;
+}
+
+.chat-box{
+    height:500px;
     overflow-y:auto;
-    background:#0d1325;
+    background:#0f172a;
+    border-radius:15px;
+    padding:20px;
+    border:1px solid #00e5ff44;
 }
 
 .user{
     text-align:right;
-    margin:15px;
+    margin-bottom:15px;
 }
 
 .bot{
     text-align:left;
-    margin:15px;
     color:#00e5ff;
+    margin-bottom:15px;
 }
 
-.inputArea{
+.quick-buttons{
+    margin-top:15px;
     display:flex;
-    margin-top:20px;
+    gap:10px;
+    flex-wrap:wrap;
 }
 
-input{
+.quick-buttons button{
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#00e5ff;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.input-area{
+    display:flex;
+    margin-top:15px;
+}
+
+.input-area input{
     flex:1;
     padding:15px;
     font-size:16px;
 }
 
-button{
-    width:120px;
+.input-area button{
+    width:150px;
     background:#00e5ff;
     border:none;
+    font-weight:bold;
     cursor:pointer;
-    font-size:16px;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    color:#888;
+}
+
+.result-card{
+    background:#111827;
+    border-left:4px solid #00e5ff;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:15px;
 }

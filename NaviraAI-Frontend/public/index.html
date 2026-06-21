@@ -1,25 +1,94 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <title>NaviraAI</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NaviraAI Command Center</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <div class="container">
+<header>
+    <div>
+        <h1>NAVIRA AI</h1>
+        <p>AI Trading Assistant</p>
+    </div>
 
-        <h1>NaviraAI</h1>
+    <div class="status">
+        <span>🟢 AI</span>
+        <span>🟢 SQL</span>
+        <span>🟢 OLLAMA</span>
+    </div>
+</header>
 
-        <div id="chatBox" class="chatBox"></div>
+<div class="metrics">
 
-        <div class="inputArea">
+    <div class="metric">
+        <h2 id="queryCount">0</h2>
+        <p>Queries Today</p>
+    </div>
+
+    <div class="metric">
+        <h2>98%</h2>
+        <p>AI Accuracy</p>
+    </div>
+
+    <div class="metric">
+        <h2>0.8s</h2>
+        <p>Response Time</p>
+    </div>
+
+    <div class="metric">
+        <h2 id="clientCode">-</h2>
+        <p>Active Client</p>
+    </div>
+
+</div>
+
+<div class="main">
+
+    <div class="sidebar">
+
+        <h3>Recent Queries</h3>
+
+        <ul id="history">
+        </ul>
+
+    </div>
+
+    <div class="chat-area">
+
+        <div id="chatBox" class="chat-box"></div>
+
+        <div class="quick-buttons">
+
+            <button onclick="fillQuestion('show pnl for CC456')">
+                PnL
+            </button>
+
+            <button onclick="fillQuestion('show holdings for CC456')">
+                Holdings
+            </button>
+
+            <button onclick="fillQuestion('how many trades did CC456 do')">
+                Trade Count
+            </button>
+
+            <button onclick="fillQuestion('show margin for CC456')">
+                Margin
+            </button>
+
+            <button onclick="fillQuestion('show ledger for CC456')">
+                Ledger
+            </button>
+
+        </div>
+
+        <div class="input-area">
 
             <input
                 id="question"
-                type="text"
-                placeholder="Ask about pnl, positions, margin, ledger..."
+                placeholder="Ask NaviraAI..."
             >
 
             <button onclick="askQuestion()">
@@ -30,8 +99,14 @@
 
     </div>
 
-    <script src="app.js"></script>
+</div>
+
+<footer>
+    NaviraAI v1.0 |
+    Powered by Ollama + .NET + SQL Server
+</footer>
+
+<script src="app.js"></script>
 
 </body>
-
 </html>
