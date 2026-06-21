@@ -83,3 +83,5 @@
 /Users/vinaygoel/NaviraQuerySystem/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerGen.dll
 /Users/vinaygoel/NaviraQuerySystem/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerUI.dll
 /Users/vinaygoel/NaviraQuerySystem/bin/Debug/net10.0/NaviraQuerySystem.staticwebassets.runtime.json
+/Users/vinaygoel/NaviraQuerySystem/bin/Debug/net10.0/NaviraAI-Frontend/package-lock.json
+/Users/vinaygoel/NaviraQuerySystem/bin/Debug/net10.0/NaviraAI-Frontend/package.json

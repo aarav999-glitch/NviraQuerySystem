@@ -1,0 +1,57 @@
+body{
+    margin:0;
+    background:#050816;
+    color:white;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.container{
+    width:80%;
+    max-width:1000px;
+    margin:auto;
+    margin-top:50px;
+}
+
+h1{
+    text-align:center;
+    color:#00e5ff;
+}
+
+.chatBox{
+    height:500px;
+    border:1px solid #00e5ff;
+    border-radius:12px;
+    padding:20px;
+    overflow-y:auto;
+    background:#0d1325;
+}
+
+.user{
+    text-align:right;
+    margin:15px;
+}
+
+.bot{
+    text-align:left;
+    margin:15px;
+    color:#00e5ff;
+}
+
+.inputArea{
+    display:flex;
+    margin-top:20px;
+}
+
+input{
+    flex:1;
+    padding:15px;
+    font-size:16px;
+}
+
+button{
+    width:120px;
+    background:#00e5ff;
+    border:none;
+    cursor:pointer;
+    font-size:16px;
+}

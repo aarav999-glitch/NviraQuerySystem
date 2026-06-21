@@ -11,6 +11,18 @@ builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+// CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend",
+        policy =>
+        {
+            policy.AllowAnyOrigin()
+                  .AllowAnyHeader()
+                  .AllowAnyMethod();
+        });
+});
+
 // Services
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddScoped<IntentRouterService>();
@@ -29,6 +41,8 @@ if (app.Environment.IsDevelopment())
 app.UseSwagger();
 app.UseSwaggerUI();
 
+// CORS
+app.UseCors("AllowFrontend");
 
 app.UseHttpsRedirection();
 
