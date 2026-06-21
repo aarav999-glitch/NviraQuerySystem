@@ -78,3 +78,8 @@
 /Users/vinaygoel/NaviraQuerySystem/obj/Debug/net10.0/NaviraQuerySystem.pdb
 /Users/vinaygoel/NaviraQuerySystem/obj/Debug/net10.0/NaviraQuerySystem.genruntimeconfig.cache
 /Users/vinaygoel/NaviraQuerySystem/obj/Debug/net10.0/ref/NaviraQuerySystem.dll
+/Users/vinaygoel/NaviraQuerySystem/obj/Debug/net10.0/NaviraQuerySystem.sourcelink.json
+/Users/vinaygoel/NaviraQuerySystem/bin/Debug/net10.0/Swashbuckle.AspNetCore.Swagger.dll
+/Users/vinaygoel/NaviraQuerySystem/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+/Users/vinaygoel/NaviraQuerySystem/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+/Users/vinaygoel/NaviraQuerySystem/bin/Debug/net10.0/NaviraQuerySystem.staticwebassets.runtime.json

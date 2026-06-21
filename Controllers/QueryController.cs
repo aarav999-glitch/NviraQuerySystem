@@ -10,13 +10,19 @@ public class QueryController : ControllerBase
 {
     private readonly DatabaseService _databaseService;
     private readonly IntentRouterService _router;
+    private readonly AuditService _auditService;
+    private readonly OllamaService _ollamaService;
 
     public QueryController(
         DatabaseService databaseService,
-        IntentRouterService router)
+        IntentRouterService router,
+        AuditService auditService,
+        OllamaService ollamaService)
     {
         _databaseService = databaseService;
         _router = router;
+        _auditService = auditService;
+        _ollamaService = ollamaService;
     }
 
     [HttpGet("pnl/{clientCode}")]
@@ -33,7 +39,8 @@ public class QueryController : ControllerBase
         [FromQuery] string question)
     {
         var intent =
-            _router.DetectIntent(question);
+            await _ollamaService.DetectIntent(question);
+            Console.WriteLine($"AI Intent = {intent}");
 
         var clientCode =
             _router.ExtractClientCode(question);
@@ -73,9 +80,15 @@ public class QueryController : ControllerBase
                 break;
 
             default:
-                result = "Intent not recognized";
+                result = $"Intent detected by AI: {intent}";
                 break;
         }
+
+        await _auditService.LogQuery(
+            question,
+            intent,
+            clientCode,
+            result);
 
         return Ok(result);
     }

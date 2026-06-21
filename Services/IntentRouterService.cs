@@ -8,19 +8,42 @@ public class IntentRouterService
     {
         question = question.ToLower();
 
-        if (question.Contains("pnl"))
+        // PnL
+        if (
+            question.Contains("pnl") ||
+            question.Contains("profit") ||
+            question.Contains("loss") ||
+            question.Contains("earning")
+        )
             return "pnl";
 
-        if (question.Contains("position"))
+        // Position
+        if (
+            question.Contains("position") ||
+            question.Contains("holding") ||
+            question.Contains("portfolio")
+        )
             return "position";
 
-        if (question.Contains("trade"))
+        // Trade Count
+        if (
+            question.Contains("trade") ||
+            question.Contains("trades")
+        )
             return "tradecount";
 
-        if (question.Contains("margin"))
+        // Margin
+        if (
+            question.Contains("margin")
+        )
             return "margin";
 
-        if (question.Contains("ledger"))
+        // Ledger
+        if (
+            question.Contains("ledger") ||
+            question.Contains("balance") ||
+            question.Contains("account balance")
+        )
             return "ledger";
 
         return "unknown";
@@ -29,7 +52,7 @@ public class IntentRouterService
     public string ExtractClientCode(string question)
     {
         Match match =
-            Regex.Match(question, @"CC\d+");
+            Regex.Match(question.ToUpper(), @"CC\d+");
 
         return match.Success
             ? match.Value
