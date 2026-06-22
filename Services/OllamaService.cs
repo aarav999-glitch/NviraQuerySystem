@@ -63,10 +63,17 @@ public class OllamaService
         // Use Ollama for everything else
 
         string prompt = $@"
-You are an intent classification engine.
+        
+You are a financial intent classifier.
 
-Return ONLY ONE WORD from this list:
+Rules:
+- profit, earnings, gains, profitability, performance -> pnl
+- holdings, portfolio, stocks -> position
+- transactions, trades -> tradecount
+- margin related questions -> margin
+- balance, cash, ledger -> ledger
 
+Return ONLY one word:
 pnl
 position
 tradecount
@@ -93,6 +100,8 @@ Answer:
             Encoding.UTF8,
             "application/json");
 
+
+        Console.WriteLine("CALLING OLLAMA...");
         var response = await _httpClient.PostAsync(
             "http://localhost:11434/api/generate",
             content);
