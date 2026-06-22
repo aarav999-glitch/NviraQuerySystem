@@ -27,8 +27,22 @@ appendAI(
   'Welcome to <strong>NaviraAI</strong>. I translate natural language into financial data insights.',
   `<div class="chips">
     <button class="chip" onclick="fillSend('show pnl for CC456')">show pnl for CC456</button>
-    <button class="chip" onclick="fillSend('trade summary for AB123')">trade summary for AB123</button>
-    <button class="chip" onclick="fillSend('list open positions')">list open positions</button>
+
+    <button class="chip" onclick="fillSend('show position for CC123')">
+      show position for CC123
+    </button>
+
+    <button class="chip" onclick="fillSend('show trade count for CC456')">
+      show trade count for CC456
+    </button>
+
+    <button class="chip" onclick="fillSend('show margin status for CC789')">
+      show margin status for CC789
+    </button>
+
+    <button class="chip" onclick="fillSend('show ledger balance for CC123')">
+      show ledger balance for CC123
+    </button>
   </div>`,
   'System'
 );

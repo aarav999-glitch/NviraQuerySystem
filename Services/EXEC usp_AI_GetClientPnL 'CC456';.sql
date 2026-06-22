@@ -1,2 +1,1 @@
-SELECT * FROM tAIQueryLog;
-GO
+EXEC sp_helptext 'usp_AI_GetLedgerBalance';

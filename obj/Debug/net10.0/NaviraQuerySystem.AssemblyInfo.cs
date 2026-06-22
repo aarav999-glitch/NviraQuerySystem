@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NaviraQuerySystem")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+69943d56ed9d5807fc341b862a24909f1772a73c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+36bfa58281fa2980ea451deea71a95be3d33a665")]
 [assembly: System.Reflection.AssemblyProductAttribute("NaviraQuerySystem")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NaviraQuerySystem")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
